@@ -1,8 +1,10 @@
 const { savePlayerData } = require('../../backend/db/controllers/userController');
 const { auth } = require('../../backend/db/middleware/auth');
+const connectDB = require('../../backend/db/connect');
 
 module.exports = async (req, res) => {
   if (req.method === 'POST') {
+    await connectDB();
     await auth(req, res, async () => {
       await savePlayerData(req, res);
     });

@@ -1,10 +1,10 @@
 require("dotenv").config();
 const express = require("express");
-const mongoose = require("mongoose");
 const cors = require("cors");
 const path = require("path");
 const userRoutes = require("./db/routes/userRoutes");
 const { requireAuth } = require("./db/middleware/auth");
+const connectDB = require("./db/connect");
 
 const app = express();
 const PORT = 3000;
@@ -23,15 +23,14 @@ app.use("/api/users", userRoutes);
 
 // Proteger la ruta del juego pero dejamos que el cliente maneje la redirección
 app.get("/game.html", requireAuth, (req, res) => {
-    res.sendFile(path.join(__dirname, "../frontend/game.html"));
+    res.sendFile(path.join(__dirname, "../game.html"));
 });
 
-// Configurar la carpeta frontend como archivos estáticos
-app.use(express.static(path.join(__dirname, "../frontend")));
+// Configurar el root del proyecto como archivos estáticos
+app.use(express.static(path.join(__dirname, "..")));
 
 // Conexión a MongoDB
-mongoose
-    .connect(process.env.MONGODB_URL)
+connectDB()
     .then(() => {
         console.log("Conexión a MongoDB establecida");
     })
@@ -45,7 +44,7 @@ mongoose
 
 // Ruta raíz que sirve el index.html
 app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "../frontend/index.html"));
+    res.sendFile(path.join(__dirname, "../index.html"));
 });
 
 // Manejo global de errores

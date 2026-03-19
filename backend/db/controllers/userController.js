@@ -27,6 +27,10 @@ exports.register = async (req, res) => {
         });
     } catch (error) {
         console.error("Error en registro:", error);
+        res.status(500).json({
+            success: false,
+            message: "Error al registrar usuario",
+        });
     }
 };
 
@@ -68,6 +72,10 @@ exports.savePlayerData = async (req, res) => {
         });
     } catch (error) {
         console.error("Error al guardar datos de jugador:", error);
+        res.status(500).json({
+            success: false,
+            message: "Error al guardar datos del jugador",
+        });
     }
 };
 
@@ -88,5 +96,9 @@ exports.getPlayerData = async (req, res) => {
         });
     } catch (error) {
         console.error("Error al obtener datos del jugador:", error);
+        res.status(500).json({
+            success: false,
+            message: "Error al obtener datos del jugador",
+        });
     }
 };
